@@ -13,7 +13,7 @@
 
 ## ✨ Tính Năng Nổi Bật
 - 📨 **Telegram Report:** Gửi báo cáo máy + vị trí qua Bot Telegram.
-- 📧 **Gmail Report:** Gửi email báo cáo qua Gmail App Password.
+- 📧 **Gmail Report:** Gửi email báo cáo qua Gmail.
 - 📍 **Location Warning:** Cảnh báo khi Windows Location bị tắt.
 - 🌐 **IP Classification:** Phân loại IP: LAN / VPN / Virtual / Public.
 - 📶 **WiFi Info:** Lấy SSID + mật khẩu WiFi hiện tại.
