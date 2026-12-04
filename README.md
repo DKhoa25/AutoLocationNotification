@@ -7,7 +7,7 @@
 ---
 
 ## 📌 Liên kết nhanh
-👉 **[BẤM VÀO ĐÂY ĐỂ XEM HƯỚNG DẪN CHI TIẾT](https://DKhoa25.github.io/AutoLocationNotification/)**
+👉 **[BẤM VÀO ĐÂY ĐỂ XEM HƯỚNG DẪN CHI TIẾT](https://DKhoa25.github.io/Auto_Location_Notifi/)**
 
 ---
 
