@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Khoa Phan (DKhoa78)">
+<meta name="description" content="Automatic Location Notification - Setup & Usage Guide">
+<title>Automatic Location Notification — Setup &amp; Usage Guide</title>
+<style>
+  :root {
+    --primary: #0969da;
+    --primary-hover: #0550ae;
+    --bg-page: #f6f8fa;
+    --bg-card: #ffffff;
+    --text-main: #1f2328;
+    --text-muted: #656d76;
+    --border: #d0d7de;
+    --border-light: #e5e8eb;
+    --code-bg: #f3f4f6;
+    --code-text: #cf222e;
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(31, 35, 40, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0969da 0%, #1b1f24 100%);
+    color: #ffffff;
+    padding: 48px 20px 40px;
+    text-align: center;
+    border-bottom: 4px solid #0550ae;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .hero .subtitle {
+    margin: 0 auto 20px;
+    max-width: 680px;
+    font-size: 1.05rem;
+    color: #d0d7de;
+  }
+
+  .hero-desc {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    max-width: 760px;
+  }
+
+  /* Sticky Navigation */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-inner a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .nav-inner a:hover {
+    background-color: #ddf4ff;
+    color: var(--primary);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 28px auto 50px;
+    padding: 0 20px;
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 1.35rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card h3 {
+    margin: 22px 0 10px;
+    font-size: 1.08rem;
+    color: var(--primary);
+  }
+
+  /* Feature Grid */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .feature-item {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 14px 16px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .feature-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+
+  .feature-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+
+  .feature-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.94rem;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  th {
+    background: #f6f8fa;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #f9fbfd;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .b-blue { background: #0969da; }
+  .b-green { background: #1a7f37; }
+  .b-red { background: #cf222e; }
+  .b-orange { background: #bc4c00; }
+  .b-purple { background: #8250df; }
+
+  /* Code Blocks & Copy Button */
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: 'Cascadia Code', Consolas, Monaco, monospace;
+    font-size: 88%;
+    color: var(--code-text);
+  }
+
+  .code-block {
+    position: relative;
+    margin: 12px 0;
+  }
+
+  pre {
+    background: #161b22;
+    color: #e6edf3;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e6edf3;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 8px;
+    font-size: 0.93rem;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .warn {
+    background: #fff8c5;
+    border-left: 4px solid #d4a72c;
+    color: #4d3800;
+  }
+  .ok {
+    background: #dafbe1;
+    border-left: 4px solid #1a7f37;
+    color: #114b21;
+  }
+  .err {
+    background: #ffebe9;
+    border-left: 4px solid #cf222e;
+    color: #6e1219;
+  }
+
+  /* Two-Column Grid for Troubleshooting */
+  .trouble-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px;
+  }
+
+  .trouble-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .trouble-box h3 {
+    margin-top: 0;
+    color: #cf222e;
+    font-size: 1rem;
+  }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 10px;
+  }
+
+  .checklist li {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.93rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .checklist input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Contact & Footer */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .contact-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .contact-card .label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .contact-card a {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .contact-card a:hover {
+    text-decoration: underline;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    padding: 24px 20px 40px;
+  }
+
+  .heart { color: #cf222e; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.65rem; }
+    .card { padding: 20px 18px; }
+    .trouble-grid, .checklist { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <h1>🚀 Automatic Location Notification</h1>
+    <p class="subtitle">Tự Động Thông Báo Vị Trí — Hướng Dẫn Cài Đặt &amp; Sử Dụng</p>
+    <div class="hero-desc">
+      Script tự động chạy khi đăng nhập Windows, thu thập thông tin hệ thống, gửi báo cáo qua <b>Telegram / Gmail</b> và cảnh báo ngay nếu <b>Windows Location</b> bị tắt.
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a href="#tong-quan">📸 Tổng Quan</a>
+      <a href="#tinh-nang">✨ Tính Năng</a>
+      <a href="#telegram">🎨 Telegram</a>
+      <a href="#gmail">📧 Gmail &amp; Cài Đặt</a>
+      <a href="#task">🔧 Kiểm Tra Task</a>
+      <a href="#su-co">🐛 Xử Lý Lỗi</a>
+      <a href="#checklist">📋 Checklist</a>
+      <a href="#lien-he">👨‍💻 Liên Hệ</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TỔNG QUAN NHANH -->
+    <section id="tong-quan" class="card">
+      <h2>📸 Tổng Quan Yêu Cầu Hệ Thống</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thành Phần</th>
+              <th>Yêu Cầu Chi Tiết</th>
+              <th>Trạng Thái / Nhãn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Hệ điều hành</b></td>
+              <td>Windows 10 / Windows 11</td>
+              <td><span class="badge b-blue">🪟 Windows</span></td>
+            </tr>
+            <tr>
+              <td><b>Kết nối mạng</b></td>
+              <td>Có Internet để gửi dữ liệu qua Telegram / Gmail</td>
+              <td><span class="badge b-green">🌐 Online</span></td>
+            </tr>
+            <tr>
+              <td><b>Quyền hệ thống</b></td>
+              <td>Administrator (cần thiết khi chạy cài đặt)</td>
+              <td><span class="badge b-orange">🔑 Admin</span></td>
+            </tr>
+            <tr>
+              <td><b>Dịch vụ nền</b></td>
+              <td>Windows Location Service (<code>lfsvc</code>)</td>
+              <td><span class="badge b-purple">📍 Location</span></td>
+            </tr>
+            <tr>
+              <td><b>Xác thực kênh gửi</b></td>
+              <td>Telegram Bot Token và/hoặc Gmail App Password</td>
+              <td><span class="badge b-red">🛡️ Auth</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TÍNH NĂNG NỔI BẬT -->
+    <section id="tinh-nang" class="card">
+      <h2>✨ Tính Năng Nổi Bật</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-title">📨 Telegram Report</div>
+          <p class="feature-desc">Gửi báo cáo cấu hình máy + tọa độ vị trí trực tiếp qua Bot Telegram.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">📧 Gmail Report</div>
+          <p class="feature-desc">Gửi email báo cáo chi tiết tự động thông qua SMTP Gmail.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">📍 Location Warning</div>
+          <p class="feature-desc">Phát hiện và cảnh báo ngay khi dịch vụ Windows Location bị tắt.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🌐 IP Classification</div>
+          <p class="feature-desc">Tự động phân loại địa chỉ IP: LAN / VPN / Virtual / Public.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">📶 WiFi Info</div>
+          <p class="feature-desc">Trích xuất tên mạng (SSID) và mật khẩu WiFi đang kết nối.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">👤 User Detection</div>
+          <p class="feature-desc">Nhận diện chính xác user đăng nhập thực tế và loại phiên (Session).</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🔄 Auto-Run</div>
+          <p class="feature-desc">Tự động kích hoạt ngay khi đăng nhập qua Windows Task Scheduler.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">🛡️ Elevated &amp; Hidden</div>
+          <p class="feature-desc">Hoạt động chạy ngầm hoàn toàn với đặc quyền cao nhất (Highest).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẤU HÌNH TELEGRAM -->
+    <section id="telegram" class="card">
+      <h2>🎨 Cấu Hình Telegram Bot (Tùy Chọn)</h2>
+
+      <h3>Bước 1: Tạo Bot Telegram mới</h3>
+      <ol>
+        <li>Mở ứng dụng Telegram → tìm kiếm <code>@BotFather</code> → gửi lệnh <code>/newbot</code></li>
+        <li>Nhập tên hiển thị cho bot (ví dụ: <code>UpdateL_Report_Bot</code>)</li>
+        <li>Đặt username cho bot (bắt buộc kết thúc bằng chữ <code>bot</code>)</li>
+        <li>Sao chép chuỗi <b>API Token</b> mà BotFather trả về làm giá trị <code>TG_BOT_TOKEN</code>:</li>
+      </ol>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>123456789:AAHxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+      </div>
+
+      <h3>Bước 2: Lấy Chat ID nhận thông báo</h3>
+      <p><b>Cách A — Nhận tin nhắn qua chat riêng cá nhân:</b></p>
+      <ol>
+        <li>Mở khung chat với bot vừa tạo → bấm <b>Start</b> (<code>/start</code>) → gửi một tin nhắn bất kỳ (ví dụ: <code>hello</code>)</li>
+        <li>Mở trình duyệt và truy cập đường dẫn: <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+        <li>Tìm đoạn <code>"chat":{"id":123456789, ...}</code> → dãy số <code>123456789</code> chính là <code>TG_CHAT_ID</code></li>
+      </ol>
+
+      <p><b>Cách B — Nhận tin nhắn qua nhóm (Group):</b></p>
+      <ol>
+        <li>Tạo một Group Telegram mới → thêm bot vào nhóm → gửi 1 tin nhắn bất kỳ trong nhóm</li>
+        <li>Truy cập đường dẫn <code>getUpdates</code> tương tự như trên</li>
+        <li>Lấy ID của nhóm có định dạng <code>-100xxxxxxxxxx</code> (<b>lưu ý giữ nguyên dấu trừ phía trước</b>)</li>
+      </ol>
+
+      <h3>Bước 3: Khai báo 2 biến trong file <code>UpdateL.bat</code></h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>set "TG_BOT_TOKEN=123456789:AAHxxxxxxxxxxxxxxxxxxxx"
+set "TG_CHAT_ID=123456789"</code></pre>
+      </div>
+
+      <h3>Bước 4: Kiểm tra kết nối nhanh bằng PowerShell</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>powershell -Command "Invoke-RestMethod -Uri 'https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage?chat_id=&lt;CHAT_ID&gt;&amp;text=Test'"</code></pre>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">⚠️ Lưu ý quan trọng khi dùng Telegram</span>
+        • Token và Chat ID được lưu dưới dạng văn bản thuần (plain text) trong <code>UpdateL.bat</code>, tuyệt đối không chia sẻ công khai.<br>
+        • Nếu bot không gửi được tin nhắn: hãy kiểm tra xem đã bấm <code>/start</code> chưa, kiểm tra dấu trừ (<code>-</code>) của Group ID và độ dài Token.<br>
+        • Nếu lộ Token: vào <code>@BotFather</code> → gõ <code>/revoke</code> để hủy token cũ và cấp lại mã mới.
+      </div>
+    </section>
+
+    <!-- CẤU HÌNH GMAIL & CÀI ĐẶT -->
+    <section id="gmail" class="card">
+      <h2>📧 Cấu Hình Gmail &amp; Cài Đặt Hệ Thống</h2>
+
+      <h3>Bước 1: Tạo mật khẩu ứng dụng (Gmail App Password)</h3>
+      <p>Truy cập quản lý tài khoản Google: <b>Google Account</b> → <b>Security</b> → bật <b>2-Step Verification</b> → chọn <b>App passwords</b> để tạo mật khẩu 16 ký tự.</p>
+
+      <h3>Bước 2: Điền 3 biến cấu hình vào <code>UpdateL.bat</code> (lưu định dạng UTF-8)</h3>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>set "GMAIL_USER=your_email@gmail.com"
+set "GMAIL_APP_PASSWORD=abcd efgh ijkl mnop"
+set "MAIL_TO=your_email@gmail.com"</code></pre>
+      </div>
+
+      <h3>Bước 3: Chạy trình cài đặt tự động</h3>
+      <ol>
+        <li>Đặt 2 file <code>UpdateL.bat</code> và <code>Install_UpdateL.bat</code> vào cùng một thư mục.</li>
+        <li>Nhấp chuột phải vào file <code>Install_UpdateL.bat</code> → chọn <b>Run as administrator</b>.</li>
+        <li>Hệ thống sẽ tự động tạo thư mục <code>C:\ProgramData\Windows</code> và đăng ký tác vụ <code>UpdateL_AutoRun</code>.</li>
+      </ol>
+
+      <h3>📊 Bảng Tổng Hợp Biến Cấu Hình</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tên Biến</th>
+              <th>Mức Độ</th>
+              <th>Nguồn Lấy Dữ Liệu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>TG_BOT_TOKEN</code></td>
+              <td>Tùy chọn</td>
+              <td><code>@BotFather</code> → lệnh <code>/newbot</code></td>
+            </tr>
+            <tr>
+              <td><code>TG_CHAT_ID</code></td>
+              <td>Tùy chọn</td>
+              <td>Trích xuất từ API <code>getUpdates</code></td>
+            </tr>
+            <tr>
+              <td><code>GMAIL_USER</code></td>
+              <td>Tùy chọn</td>
+              <td>Địa chỉ email Gmail dùng để gửi</td>
+            </tr>
+            <tr>
+              <td><code>GMAIL_APP_PASSWORD</code></td>
+              <td>Tùy chọn</td>
+              <td>Google Account → App passwords</td>
+            </tr>
+            <tr>
+              <td><code>MAIL_TO</code></td>
+              <td>Tùy chọn</td>
+              <td>Địa chỉ email nhận báo cáo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout ok">
+        <b>✅ Lưu ý:</b> Bạn chỉ cần cấu hình tối thiểu <b>1 trong 2 kênh</b> (Telegram hoặc Gmail) là công cụ có thể hoạt động bình thường.
+      </div>
+    </section>
+
+    <!-- KIỂM TRA SCHEDULED TASK -->
+    <section id="task" class="card">
+      <h2>🔧 Kiểm Tra Scheduled Task</h2>
+      <p>Mở Command Prompt (CMD) hoặc PowerShell và chạy lệnh sau để kiểm tra trạng thái tác vụ tự động:</p>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>schtasks /Query /TN "UpdateL_AutoRun" /V /FO LIST</code></pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thuộc Tính Task</th>
+              <th>Giá Trị Tiêu Chuẩn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Status</b></td>
+              <td><code>Ready</code></td>
+            </tr>
+            <tr>
+              <td><b>Task To Run</b></td>
+              <td><code>C:\ProgramData\Windows\UpdateL.bat</code></td>
+            </tr>
+            <tr>
+              <td><b>Run Level</b></td>
+              <td><code>Highest</code></td>
+            </tr>
+            <tr>
+              <td><b>Schedule Type</b></td>
+              <td><code>On logon</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><b>Chạy kiểm thử thủ công:</b> Chạy lệnh <code>schtasks /Run /TN "UpdateL_AutoRun"</code> → chờ khoảng <b>30–40 giây</b> → kiểm tra mã trả về <code>Last Result</code>: <code>0x0</code> là thành công, <code>0x1</code> là phát sinh lỗi.</p>
+    </section>
+
+    <!-- XỬ LÝ SỰ CỐ -->
+    <section id="su-co" class="card">
+      <h2>🐛 Khắc Phục Sự Cố Thường Gặp</h2>
+      <div class="trouble-grid">
+        <div class="trouble-box">
+          <h3>❌ Không nhận được tin nhắn Telegram</h3>
+          <ul>
+            <li>Kiểm tra xem tài khoản đã bấm <code>/start</code> với bot chưa.</li>
+            <li>Nếu gửi vào Group, đảm bảo Chat ID có dấu trừ (<code>-100...</code>).</li>
+            <li>Mở trình duyệt kiểm tra token: <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getMe</code> phải trả về <code>"ok":true</code>.</li>
+          </ul>
+        </div>
+
+        <div class="trouble-box">
+          <h3>❌ Task báo lỗi mã 0x1</h3>
+          <p style="font-size:0.9rem;margin-bottom:8px;">Mở CMD với quyền Admin và chạy trực tiếp script để xem chi tiết thông báo lỗi:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>cd /d C:\ProgramData\Windows
+UpdateL.bat</code></pre>
+          </div>
+        </div>
+
+        <div class="trouble-box">
+          <h3>❌ Trạng thái Location luôn báo OFF</h3>
+          <p style="font-size:0.9rem;margin-bottom:8px;">Kiểm tra và khởi động lại dịch vụ định vị Geolocation Service trên Windows:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>sc query lfsvc
+sc start lfsvc</code></pre>
+          </div>
+        </div>
+
+        <div class="trouble-box">
+          <h3>❌ Task bị vô hiệu hóa (Disabled)</h3>
+          <p style="font-size:0.9rem;margin-bottom:8px;">Kích hoạt lại tác vụ <code>UpdateL_AutoRun</code> bằng dòng lệnh:</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>schtasks /Change /TN "UpdateL_AutoRun" /ENABLE</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST & BẢO MẬT -->
+    <section id="checklist" class="card">
+      <h2>📋 Checklist Nghiệm Thu &amp; Bảo Mật</h2>
+      <ul class="checklist">
+        <li><input type="checkbox"> Đã cấu hình đúng <code>TG_BOT_TOKEN</code> + <code>TG_CHAT_ID</code></li>
+        <li><input type="checkbox"> Đã test gửi tin nhắn Telegram thành công</li>
+        <li><input type="checkbox"> Đã cấu hình đúng <code>Gmail App Password</code></li>
+        <li><input type="checkbox"> Đã chạy file cài đặt với quyền <b>Administrator</b></li>
+        <li><input type="checkbox"> Task hiển thị <code>Ready / Highest / On logon</code></li>
+        <li><input type="checkbox"> Đã test cả 2 trường hợp Location ON và OFF</li>
+        <li><input type="checkbox"> Đã thử Sign out / Sign in → Task tự kích hoạt</li>
+        <li><input type="checkbox"> Khi gỡ bỏ: xóa task + file + thu hồi Token/Password</li>
+      </ul>
+
+      <div class="callout err" style="margin-top:20px;">
+        <span class="callout-title">🛡️ Lưu Ý Bảo Mật Quan Trọng</span>
+        • App Password và Bot Token được lưu trực tiếp trong <code>UpdateL.bat</code>.<br>
+        • Chỉ cài đặt công cụ này trên các máy tính thuộc quyền quản lý hợp pháp của bạn.<br>
+        • Do cơ chế chạy ngầm với quyền cao, một số phần mềm diệt virus (AV/EDR) có thể đưa ra cảnh báo.<br>
+        • Tuyệt đối không đẩy (commit) file <code>UpdateL.bat</code> chứa thông tin cá nhân lên các kho lưu trữ Git công khai.
+      </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section id="lien-he" class="card">
+      <h2>👨‍💻 Tác Giả &amp; Hỗ Trợ</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="label">Tác Giả Phát Triển</span>
+          <span style="font-weight:700;font-size:1.05rem;">Khoa Phan (DKhoa78)</span>
+        </div>
+        <div class="contact-card">
+          <span class="label">📬 Liên Hệ Trực Tiếp</span>
+          <a href="https://t.me/DKhoa78" target="_blank">Telegram @DKhoa78</a>
+        </div>
+        <div class="contact-card">
+          <span class="label">🐛 Báo Lỗi &amp; Góp Ý</span>
+          <a href="https://t.me/DKhoa78" target="_blank">Gửi phản hồi qua Telegram</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><b>Automatic Location Notification</b> — Tự Động Thông Báo Vị Trí</p>
+    <p>Built with <span class="heart">❤️</span> by <b>DKhoa78</b> (Khoa Phan)</p>
+    <p>⭐ Đừng quên đánh dấu sao (Star) cho dự án nếu bạn thấy công cụ hữu ích!</p>
+    <p style="font-size:0.8rem;color:#8b949e;margin-top:14px;">
+      © 2026 <b>Khoa Phan (DKhoa78)</b>. All rights reserved. Distributed under the MIT License.
+    </p>
+  </footer>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Đã copy!';
+        btn.style.background = '#1a7f37';
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = '';
+        }, 1500);
+      });
+    }
+  </script>
+
+</body>
+</html>
