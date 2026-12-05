@@ -2,7 +2,7 @@
 
 > **Script tự động chạy khi đăng nhập Windows, gửi báo cáo máy (Telegram/Gmail) và cảnh báo nếu Location bị tắt.**
 
-[![Xem Hướng Dẫn Cài Đặt](https://img.shields.io/badge/📖_Xem_Hướng_Dẫn_Cài_Đặt-0969da?style=for-the-badge&logo=github)](https://DKhoa25.github.io/AutoLocationNotification/)
+[![Xem Hướng Dẫn Cài Đặt](https://img.shields.io/badge/📖_Xem_Hướng_Dẫn_Cài_Đặt-0969da?style=for-the-badge&logo=github)](https://DKhoa25.github.io/Auto_Location_Notifi/)
 
 ---
 
